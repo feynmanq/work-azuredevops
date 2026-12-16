@@ -26,9 +26,11 @@ for ($i = 0; $i -lt $ids.Count; $i += $pageSize) {
         $oldId = if ($reflected -match "(\d+)$") { $Matches[1] } else { "" }
 
         $workItems.Add([PSCustomObject]@{
-            type  = $item.fields.'System.WorkItemType'
-            newid = $item.id
-            oldid = $oldId
+            type    = $item.fields.'System.WorkItemType'
+            newid   = $item.id
+            oldid   = $oldId
+            "old-url" = $reflected
+            "new-url" = "$collection/$project/_workitems/edit/$($item.id)"
         })
     }
 
