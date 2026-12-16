@@ -13,7 +13,7 @@ $wiqlBody = @{
 $wiqlResult = Invoke-RestMethod -Uri "$collection/$project/_apis/wit/wiql?api-version=4.1" -Method Post -Headers $headers -Body $wiqlBody -ContentType "application/json"
 
 $ids = @($wiqlResult.workItems | Select-Object -ExpandProperty id)
-$workItems = @()
+$workItems = [System.Collections.Generic.List[object]]::new()
 $pageSize = 200
 
 for ($i = 0; $i -lt $ids.Count; $i += $pageSize) {
@@ -25,13 +25,17 @@ for ($i = 0; $i -lt $ids.Count; $i += $pageSize) {
         $reflected = $item.fields.'Custom.ReflectedWorkItemId'
         $oldId = if ($reflected -match "(\d+)$") { $Matches[1] } else { "" }
 
-        $workItems += [PSCustomObject]@{
+        $workItems.Add([PSCustomObject]@{
             type  = $item.fields.'System.WorkItemType'
             newid = $item.id
             oldid = $oldId
-        }
+        })
     }
+
+    Write-Progress -Activity "Work items ophalen" -Status "$($i + $batch.Count) / $($ids.Count)" -PercentComplete (($i + $batch.Count) / $ids.Count * 100)
 }
+
+Write-Progress -Activity "Work items ophalen" -Completed
 
 $workItems | Format-Table -AutoSize
 $workItems | Export-Csv -Path $csvPath -NoTypeInformation -Encoding UTF8
