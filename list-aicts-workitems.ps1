@@ -7,7 +7,7 @@ $base64Pat = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(":$pat"))
 $headers = @{ Authorization = "Basic $base64Pat" }
 
 $wiqlBody = @{
-    query = "SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = '$project' ORDER BY [System.Id]"
+    query = "SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = '$project' AND [Custom.ReflectedWorkItemId] <> '' ORDER BY [System.Id]"
 } | ConvertTo-Json
 
 $wiqlResult = Invoke-RestMethod -Uri "$collection/$project/_apis/wit/wiql?api-version=4.1" -Method Post -Headers $headers -Body $wiqlBody -ContentType "application/json"
