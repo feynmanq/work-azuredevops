@@ -39,5 +39,4 @@ for ($i = 0; $i -lt $ids.Count; $i += $pageSize) {
 
 Write-Progress -Activity "Work items ophalen" -Completed
 
-$workItems | Format-Table -AutoSize
 $workItems | Export-Csv -Path $csvPath -NoTypeInformation -Encoding UTF8
