@@ -1,6 +1,6 @@
 $collection = "https://tfs.icts.kuleuven.be/tfs/ICTS"
 $project = "AICTS"
-$pat = "PLATSHOUDER"
+$pat = "[REDACTED]"
 $csvPath = Join-Path $PSScriptRoot "aicts-workitems.csv"
 
 $base64Pat = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(":$pat"))
