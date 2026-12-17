@@ -1,8 +1,8 @@
 $sourceCollection = "https://tfs.icts.kuleuven.be/tfs/DefaultCollection"
 $targetCollection = "https://tfs.icts.kuleuven.be/tfs/ICTS"
 $project = "AICTS"
-$patSource = "PLATSHOUDER"
-$patTarget = "PLATSHOUDER"
+$patSource = "[REDACTED]"
+$patTarget = "[REDACTED]"
 $prefix = "Dit kaartje is gemigreerd naar de nieuwe omgeving: "
 $filterIds = @(47894, 49070, 40834)
 $failedPath = Join-Path $PSScriptRoot "mislukte-items.csv"
