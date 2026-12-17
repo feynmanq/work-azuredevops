@@ -1,8 +1,8 @@
 $sourceCollection = "https://tfs.icts.kuleuven.be/tfs/DefaultCollection"
 $targetCollection = "https://tfs.icts.kuleuven.be/tfs/ICTS"
 $project = "AICTS"
-$patSource = "[REDACTED]"
-$patTarget = "[REDACTED]"
+$patSource = "PLATSHOUDER"
+$patTarget = "PLATSHOUDER"
 $prefix = "Dit kaartje is gemigreerd naar de nieuwe omgeving: "
 $filterIds = @(47894, 49070, 40834)
 $failedPath = Join-Path $PSScriptRoot "mislukte-items.csv"
@@ -44,7 +44,7 @@ Write-Progress -Activity "Gemigreerde items ophalen" -Completed
 
 for ($j = 0; $j -lt $migrated.Count; $j++) {
     if ($migrated[$j].url -match "(\d+)$") {
-        $body = ConvertTo-Json -InputObject @(@{ op = "add"; path = "/fields/System.Description"; value = "$prefix$($migrated[$j].url)" })
+        $body = ConvertTo-Json -InputObject @(@{ op = "add"; path = "/fields/System.Description"; value = "$prefix<a href=\"$($migrated[$j].url)\">$($migrated[$j].url)</a>" })
 
         try {
             Invoke-RestMethod -Uri "$sourceCollection/$project/_apis/wit/workitems/$($Matches[1])?api-version=4.1" -Method Patch -Headers $headersSource -ContentType "application/json-patch+json" -Body $body | Out-Null
